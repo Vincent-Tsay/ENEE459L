@@ -355,7 +355,7 @@ def k_of_n(flags, k: int, n: int) -> list:
 
     for i in range(len(seq)):
         lo = max(0, i - nn + 1)
-        out.append(sum(1 for v in seq[lo:i+1] if v >= kk))
+        out.append(sum(1 for v in seq[lo:i+1] if v) >= kk)
     
     return out
 
@@ -436,7 +436,7 @@ def refractory(flags, hop_s: float, refractory_s: float) -> list:
     out = []
     last_t = None
 
-    for idx in rising_edge(flags):
+    for idx in rising_edges(flags):
         t = idx*hop
         if last_t is not None and (t - last_t) < ref:
             continue
