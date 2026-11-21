@@ -364,7 +364,7 @@ def precision_at_base_rate(
         "expected_tp": expected_tp,
         "expected_fp": expected_fp,
         "precision": precision,
-        "base_rate": brase_rate
+        "base_rate": base_rate
     }
 
 
