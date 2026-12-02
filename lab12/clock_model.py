@@ -150,17 +150,80 @@ def rms_skew_ms(hop_ms: float, frame_ms_: float) -> float:
 
 
 def quantisation_floor(hop_ms: float, frame_ms_: float) -> dict[str, Any]:
-    pass
+    
+    a = _positive(hop_ms, "hop_ms")
+    b = _positive(frame_ms, "frame_ms")
+
+    wc = worst_case_skew_ms(a, b)
+    rms = rms_skew_ms(a, b)
+
+    v_a = a ** 2
+    v_b = b ** 2
+
+    if a >= b:
+        dominant = "hop"
+    else:
+        dominant = "frame"
+
+    share = max(v_a, v_b) / (v_a + v_b)
+
+    return {
+        "worst_case_ms": wc,
+        "rms_ms": rms,
+        "ratio": wc/rms,
+        "dominant": dominant,
+        "dominant_share": share
+    }
 
 
 def stamp_triple(capture_s: float, available_s: float,
                  decided_s: float) -> dict[str, float]:
-    pass
+    
+    c = _nonneg(capture_s, "capture_s")
+    a = _nonneg(available_s, "available_s")
+    d = _nonneg(decided_s, "decided_s")
+
+    if a < c:
+        raise ClockError("an event cannot arrive before it is captured")
+    elif d < a:
+        raise ClockError("an event cannot be processed before it arrives")
+    
+    driver_queue_delay = (a-c) * 1000.0
+    code_inference_delay = (d-a) * 1000.0
+    total_end_end_latency = (d-c) * 1000.0
+
+    return {
+        "capture_s": capture_s,
+        "available_s": available_s,
+        "decided_s": decided_s,
+        "to_available_ms": driver_queue_delay,
+        "to_decided_ms": code_inference_delay,
+        "total_ms": total_end_end_latency
+    }
 
 
 def clock_agreement_ms(readings_a: Sequence[float],
                        readings_b: Sequence[float]) -> float:
-    pass
+    
+    a = list(readings_a)
+    b = list(readings_b)
+    if not a:
+        raise ClockError("list(readings_a) is empty")
+    elif not b:
+        raise ClockError("lsit(readings_b) is empty")
+
+    if len(a) != len(b):
+        raise ClockError(f"len(a) is {len(a)} but len(b) is {len(b)}. Readings are supposed to be simultaneous pairs.")
+
+    worst = 0.0
+    for x, y in zip(a, b):
+        _finite(x, "x in clock_agreement_ms")
+        _finite(y, "y in clock_agreement_ms")
+        diff = abs(x-y)
+        if diff > worst:
+            worst = diff
+    
+    return worst * 1000.0
 
 
 def queue_ms(capture_s: float, available_s: float) -> float:

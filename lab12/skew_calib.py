@@ -175,15 +175,73 @@ def residual_against_floor(residual_ms_: float, residual_rms_ms: float,
 
 
 def window_covers_residual(window_s: float, residual_ms_: float) -> dict[str, Any]:
-    pass
+    
+    window_ms = _positive(window_s, "window_s") * 1000.0
+    _nonneg(residual_ms, "residual_ms")
+
+    if residual_ms == 0.0:
+        raise SkewError("residual_ms is 0.0. A zero residual indicates a bug where both streams read the same clock or source, making a ratio division invalid.")
+
+    margin = window_ms / residual_ms
+
+    return {
+        "window_ms": window_ms,
+        "residual_ms": residual_ms,
+        "margin": margin,
+        "covers": window_ms > residual_ms,
+        "comfortable": margin >= 2.0
+    }
 
 
 def coverage(half_width_ms: float, hop_ms: float, frame_ms: float) -> float:
-    pass
+    
+    _nonneg(half_width_ms, "half_width_ms")
+    _positive(hop_ms, "hop_ms")
+    _positive(frame_ms, "frame_ms")
+    
+    if hop_ms < frame_ms:
+        a = hop_ms
+        b = frame_ms
+    else:
+        a = frame_ms
+        b = hop_ms
+
+    knee_lo = (b-a)/2.0
+    knee_hi = (b+a)/2.0
+    u = knee_hi - half_width_ms
+
+    assert (2.0*knee_lo)/b == (b-a)/b + (a ** 2 - (knee_hi-knee_lo) ** 2)/(a*b)
+    assert (b-a)/b + (a ** 2 - (knee_hi-knee)hi ** 2)/(a*b) == 1
+
+    if half_width_ms <= knee_lo:
+        return (2.0*half_width_ms)/b
+    elif half_width_ms >= knee_hi:
+        return 1.0
+    else:
+        return (b-a)/b + (a ** 2 - u ** 2)/(a*b)
 
 
 def coverage_knee(hop_ms: float, frame_ms: float) -> dict[str, float]:
-    pass
+    
+    _positive(hop_ms, "hop_ms")
+    _positive(frame_ms, "frame_ms")
+
+    if hop_ms < frame_ms:
+        a = hop_ms
+        b = frame_ms
+    else:
+        a = frame_ms
+        b = hop_ms
+
+    plateau_ends_ms = (b-a)/2.0
+    full_ms = (b+a)/2.0
+    coverage_at_plateau = (2.0*plateau_ends_ms)/b
+
+    return {
+        "plateau_ends_ms": plateau_ends_ms,
+        "full_ms": full_ms,
+        "coverage_at_plateau": coverage_at_plateau
+    }
 
 
 def uncompensated_half_window_ms(skew_ms: float, residual_ms_: float) -> float:
