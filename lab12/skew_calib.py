@@ -177,18 +177,18 @@ def residual_against_floor(residual_ms_: float, residual_rms_ms: float,
 def window_covers_residual(window_s: float, residual_ms_: float) -> dict[str, Any]:
     
     window_ms = _positive(window_s, "window_s") * 1000.0
-    _nonneg(residual_ms, "residual_ms")
+    _nonneg(residual_ms_, "residual_ms")
 
-    if residual_ms == 0.0:
+    if residual_ms_ == 0.0:
         raise SkewError("residual_ms is 0.0. A zero residual indicates a bug where both streams read the same clock or source, making a ratio division invalid.")
 
-    margin = window_ms / residual_ms
+    margin = window_ms / residual_ms_
 
     return {
         "window_ms": window_ms,
-        "residual_ms": residual_ms,
+        "residual_ms": residual_ms_,
         "margin": margin,
-        "covers": window_ms > residual_ms,
+        "covers": window_ms > residual_ms_,
         "comfortable": margin >= 2.0
     }
 
@@ -211,7 +211,7 @@ def coverage(half_width_ms: float, hop_ms: float, frame_ms: float) -> float:
     u = knee_hi - half_width_ms
 
     assert (2.0*knee_lo)/b == (b-a)/b + (a ** 2 - (knee_hi-knee_lo) ** 2)/(a*b)
-    assert (b-a)/b + (a ** 2 - (knee_hi-knee)hi ** 2)/(a*b) == 1
+    assert (b-a)/b + (a ** 2 - (knee_hi-knee_hi) ** 2)/(a*b) == 1
 
     if half_width_ms <= knee_lo:
         return (2.0*half_width_ms)/b

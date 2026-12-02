@@ -150,9 +150,9 @@ def rms_skew_ms(hop_ms: float, frame_ms_: float) -> float:
 
 
 def quantisation_floor(hop_ms: float, frame_ms_: float) -> dict[str, Any]:
-    
+
     a = _positive(hop_ms, "hop_ms")
-    b = _positive(frame_ms, "frame_ms")
+    b = _positive(frame_ms_, "frame_ms")
 
     wc = worst_case_skew_ms(a, b)
     rms = rms_skew_ms(a, b)
