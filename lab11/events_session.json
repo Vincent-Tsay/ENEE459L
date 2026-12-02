@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "lab": "lab11",
-  "generated": "2026-11-21T22:22:43.826249+00:00",
+  "generated": "2026-12-02T21:18:09.283572+00:00",
   "device_id": "local-workstation",
   "audio": {
-    "name": "test_voice.wav",
-    "source": "/home/student/ENEE459L/lab11/test_voice.wav",
-    "sha256": "573f99b442b9210fc24a0001eada315cf3ecd2a37ad6db85e3158aa34c9f9286",
+    "name": "recording.wav",
+    "source": "/home/student/ENEE459L/lab11/recording.wav",
+    "sha256": "6977a51017afc59f4b0cd50c3676bc121f7801a8be61bfd38e2610eab38059df",
     "sample_rate": 44100,
     "channels": 1,
     "bit_depth": 16,
@@ -45,16 +45,16 @@
   "events": {
     "collar_s": 0.5,
     "predicted_s": [
-      4.9
+      0.7000000000000001
     ],
     "truth_s": [
-      4.800000000000001
+      0.6000000000000001
     ],
     "log": [
       {
-        "onset_s": 4.9,
-        "index": 49,
-        "score": 0.9647718707172079,
+        "onset_s": 0.7000000000000001,
+        "index": 7,
+        "score": 0.8719316618835966,
         "windows": 5
       }
     ]
@@ -63,9 +63,9 @@
     "match_before": {
       "matches": [
         {
-          "truth_s": 4.800000000000001,
-          "predicted_s": 4.7,
-          "delta_s": -0.10000000000000053
+          "truth_s": 0.6000000000000001,
+          "predicted_s": 0.5,
+          "delta_s": -0.10000000000000009
         }
       ],
       "hits": 1,
@@ -82,9 +82,9 @@
     "match_after": {
       "matches": [
         {
-          "truth_s": 4.800000000000001,
-          "predicted_s": 4.9,
-          "delta_s": 0.09999999999999964
+          "truth_s": 0.6000000000000001,
+          "predicted_s": 0.7000000000000001,
+          "delta_s": 0.09999999999999998
         }
       ],
       "hits": 1,
@@ -100,9 +100,9 @@
     },
     "latency_after": {
       "count": 1,
-      "mean_ms": 99.99999999999964,
-      "median_ms": 99.99999999999964,
-      "worst_ms": 99.99999999999964
+      "mean_ms": 99.99999999999997,
+      "median_ms": 99.99999999999997,
+      "worst_ms": 99.99999999999997
     },
     "smoothing_trade": {
       "rate_before": 0.0,

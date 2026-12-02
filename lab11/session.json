@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "lab": "lab11",
-  "generated": "2026-11-21T22:18:40.216956+00:00",
+  "generated": "2026-12-02T21:17:35.872820+00:00",
   "device_id": "local-workstation",
   "audio": {
-    "name": "test_voice.wav",
-    "source": "/home/student/ENEE459L/lab11/test_voice.wav",
-    "sha256": "573f99b442b9210fc24a0001eada315cf3ecd2a37ad6db85e3158aa34c9f9286",
+    "name": "recording.wav",
+    "source": "/home/student/ENEE459L/lab11/recording.wav",
+    "sha256": "6977a51017afc59f4b0cd50c3676bc121f7801a8be61bfd38e2610eab38059df",
     "sample_rate": 44100,
     "channels": 1,
     "bit_depth": 16,
