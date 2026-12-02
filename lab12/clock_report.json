@@ -1,15 +1,15 @@
 {
   "wav_metadata": {
-    "audio_file": "test_voice.wav",
+    "audio_file": "recording.wav",
     "channels": 1,
     "sample_width_bytes": 2,
-    "nominal_hz": 44100.0,
-    "sample_frames": 441000,
-    "nominal_duration_s": 10.0
+    "nominal_hz": 16000.0,
+    "sample_frames": 1073741824,
+    "nominal_duration_s": 67108.864
   },
   "clock_drift": {
-    "elapsed_wall_s": 10.0,
-    "actual_hz": 44100.0,
+    "elapsed_wall_s": 67108.864,
+    "actual_hz": 16000.0,
     "ppm": 0.0,
     "seconds_per_hour": 0.0,
     "session_minutes": 110.0,
